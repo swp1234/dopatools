@@ -8,6 +8,10 @@
   <meta name="description" content="Convert ChatGPT, Claude, Gemini, or Perplexity conversations into clean Obsidian Markdown with YAML frontmatter and Print PDF strictly inside your browser. Zero server uploads.">
   <meta name="theme-color" content="#6242AD">
   <link rel="canonical" href="https://dopabrain.com/dopatools/ai-chat-to-obsidian.html">
+  <link rel="alternate" hreflang="en" href="https://dopabrain.com/dopatools/ai-chat-to-obsidian.html">
+  <link rel="alternate" hreflang="ko" href="https://dopabrain.com/dopatools/ai-chat-to-obsidian.html?lang=ko">
+  <link rel="alternate" hreflang="ja" href="https://dopabrain.com/dopatools/ai-chat-to-obsidian.html?lang=ja">
+  <link rel="alternate" hreflang="x-default" href="https://dopabrain.com/dopatools/ai-chat-to-obsidian.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI Chat to Obsidian Markdown &amp; YAML Converter — 100% Local">
   <meta property="og:description" content="Selectively convert ChatGPT, Claude, Gemini & Perplexity turns to Obsidian YAML Markdown (.md) or clean Print PDF locally.">
@@ -70,6 +74,11 @@
         <a class="nav-link active" href="ai-chat-to-obsidian.html">AI Exporter</a>
         <a class="nav-link" href="youtube-comment-analyzer.html">YT Miner</a>
         <a class="nav-link" href="review-painpoint-analyzer.html">Review Miner</a>
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -77,9 +86,9 @@
   <main id="main">
     <div class="breadcrumb"><a href="./">DopaTools</a><span>/</span><span>AI Chat → Obsidian Markdown</span></div>
     <section class="hero">
-      <span class="kicker">FREE LIVE WEB DEMO · PROMPTVAULT ENGINE</span>
-      <h1>AI Chat to Obsidian Markdown &amp; YAML Converter</h1>
-      <p>Paste any ChatGPT, Claude, Gemini, or Perplexity conversation to generate clean Obsidian YAML frontmatter, filter AI-only answers, download <code>.md</code>, or print clean PDF — 100% inside your browser.</p>
+      <span class="kicker" id="t-kicker">FREE LIVE WEB DEMO · PROMPTVAULT ENGINE</span>
+      <h1 id="t-h1">AI Chat to Obsidian Markdown &amp; YAML Converter</h1>
+      <p id="t-sub">Paste any ChatGPT, Claude, Gemini, or Perplexity conversation to generate clean Obsidian YAML frontmatter, filter AI-only answers, download <code>.md</code>, or print clean PDF — 100% inside your browser.</p>
     </section>
 
     <div class="workspace">
@@ -336,6 +345,36 @@
 
       $('rawChat').value = SAMPLE;
       buildMarkdown();
+
+      const I18N = {
+        en: {
+          kicker: 'FREE LIVE WEB DEMO · PROMPTVAULT ENGINE',
+          h1: 'AI Chat to Obsidian Markdown & YAML Converter',
+          sub: 'Paste any ChatGPT, Claude, Gemini, or Perplexity conversation to generate clean Obsidian YAML frontmatter, filter AI-only answers, download .md, or print clean PDF — 100% inside your browser.'
+        },
+        ko: {
+          kicker: '무료 실시간 웹 데모 · PROMPTVAULT 엔진',
+          h1: 'AI 채팅 → 옵시디언 Markdown & YAML 변환기 (100% 로컬)',
+          sub: 'ChatGPT·Claude·Gemini·Perplexity 대화를 붙여넣으면 Obsidian YAML 프론트매터가 포함된 깔끔한 .md 파일과 인쇄용 PDF로 브라우저 안에서 즉시 변환합니다.'
+        },
+        ja: {
+          kicker: '無料ライブWebデモ · PROMPTVAULTエンジン',
+          h1: 'AIチャット → Obsidian Markdown ＆ YAML 変換ツール',
+          sub: 'ChatGPT・Claude・Gemini・Perplexityの会話を貼り付けるだけで、Obsidian用YAMLフロントマター付きMarkdown(.md)や印刷用PDFをブラウザ内で安全に生成します。'
+        }
+      };
+      function applyLang(lang) {
+        const c = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang;
+        $('t-kicker').textContent = c.kicker;
+        $('t-h1').textContent = c.h1;
+        $('t-sub').textContent = c.sub;
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      }
+      document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
+      let q = '';
+      try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase().slice(0, 2); } catch {}
+      applyLang(I18N[q] ? q : 'en');
     })();
   </script>
 </body>

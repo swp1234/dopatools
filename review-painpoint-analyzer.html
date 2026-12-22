@@ -8,6 +8,10 @@
   <meta name="description" content="Cluster Amazon and Coupang 1–3 star product reviews into 5 actionable pain-point buckets (Defect, Sizing, Packaging, Value, Missing Features) locally. Export Markdown Seller Brief & UTF-8 CSV.">
   <meta name="theme-color" content="#6242AD">
   <link rel="canonical" href="https://dopabrain.com/dopatools/review-painpoint-analyzer.html">
+  <link rel="alternate" hreflang="en" href="https://dopabrain.com/dopatools/review-painpoint-analyzer.html">
+  <link rel="alternate" hreflang="ko" href="https://dopabrain.com/dopatools/review-painpoint-analyzer.html?lang=ko">
+  <link rel="alternate" hreflang="ja" href="https://dopabrain.com/dopatools/review-painpoint-analyzer.html?lang=ja">
+  <link rel="alternate" hreflang="x-default" href="https://dopabrain.com/dopatools/review-painpoint-analyzer.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Amazon &amp; Coupang Review Pain-Point Analyzer — 100% Local">
   <meta property="og:description" content="Turn 1–3 star customer complaints into a structured Seller Improvement Brief and Excel-safe CSV strictly inside your browser.">
@@ -70,6 +74,11 @@
         <a class="nav-link" href="ai-chat-to-obsidian.html">AI Exporter</a>
         <a class="nav-link" href="youtube-comment-analyzer.html">YT Miner</a>
         <a class="nav-link active" href="review-painpoint-analyzer.html">Review Miner</a>
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -77,9 +86,9 @@
   <main id="main">
     <div class="breadcrumb"><a href="./">DopaTools</a><span>/</span><span>Review Pain-Point Analyzer</span></div>
     <section class="hero">
-      <span class="kicker">FREE LIVE WEB DEMO · REVIEWRADAR ENGINE</span>
-      <h1>Amazon &amp; Coupang Review Pain-Point Analyzer</h1>
-      <p>Paste 1–3 star customer reviews (separated by blank lines or star prefixes like <code>1 star</code> / <code>2점</code>) to quantify Defect, Sizing, Packaging, Value, and UX complaints — and export a ready-to-share Markdown Seller Brief.</p>
+      <span class="kicker" id="t-kicker">FREE LIVE WEB DEMO · REVIEWRADAR ENGINE</span>
+      <h1 id="t-h1">Amazon &amp; Coupang Review Pain-Point Analyzer</h1>
+      <p id="t-sub">Paste 1–3 star customer reviews (separated by blank lines or star prefixes like <code>1 star</code> / <code>2점</code>) to quantify Defect, Sizing, Packaging, Value, and UX complaints — and export a ready-to-share Markdown Seller Brief.</p>
     </section>
 
     <div class="workspace">
@@ -383,6 +392,36 @@
 
       $('rawReviews').value = SAMPLE;
       analyze();
+
+      const I18N = {
+        en: {
+          kicker: 'FREE LIVE WEB DEMO · REVIEWRADAR ENGINE',
+          h1: 'Amazon & Coupang Review Pain-Point Analyzer',
+          sub: 'Paste 1–3 star customer reviews to quantify Defect, Sizing, Packaging, Value, and UX complaints locally — and export a ready-to-share Markdown Seller Brief & Excel UTF-8 CSV.'
+        },
+        ko: {
+          kicker: '무료 실시간 웹 데모 · REVIEWRADAR 엔진',
+          h1: '아마존·쿠팡 1~3점 리뷰 페인포인트 분석기 (셀러 개선 브리프)',
+          sub: '아마존·쿠팡 저평점 리뷰를 붙여넣으면 불량/내구성·사이즈·배송/포장·가성비·사용성 5개 축으로 즉시 정량 분석하고 마크다운 셀러 브리프와 UTF-8 CSV를 생성합니다.'
+        },
+        ja: {
+          kicker: '無料ライブWebデモ · REVIEWRADARエンジン',
+          h1: 'Amazon・Coupang 星1〜3低評価レビュー ペインポイント分析ツール',
+          sub: '低評価レビューを貼り付けるだけで、品質不良・サイズ不一致・梱包配送・コスパ・機能不足の5軸で自動集計し、セラー改善ブリーフ(Markdown)とUTF-8 CSVをローカル出力します。'
+        }
+      };
+      function applyLang(lang) {
+        const c = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang;
+        $('t-kicker').textContent = c.kicker;
+        $('t-h1').textContent = c.h1;
+        $('t-sub').textContent = c.sub;
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      }
+      document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
+      let q = '';
+      try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase().slice(0, 2); } catch {}
+      applyLang(I18N[q] ? q : 'en');
     })();
   </script>
 </body>

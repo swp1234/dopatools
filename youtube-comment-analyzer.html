@@ -8,6 +8,10 @@
   <meta name="description" content="Classify YouTube comments into Viewer Questions, Complaints, and Video Requests (EN/KO/JA) locally in your browser. Export Excel-safe UTF-8 CSV, JSON, and ChatGPT/Claude Audience Brief prompts.">
   <meta name="theme-color" content="#6242AD">
   <link rel="canonical" href="https://dopabrain.com/dopatools/youtube-comment-analyzer.html">
+  <link rel="alternate" hreflang="en" href="https://dopabrain.com/dopatools/youtube-comment-analyzer.html">
+  <link rel="alternate" hreflang="ko" href="https://dopabrain.com/dopatools/youtube-comment-analyzer.html?lang=ko">
+  <link rel="alternate" hreflang="ja" href="https://dopabrain.com/dopatools/youtube-comment-analyzer.html?lang=ja">
+  <link rel="alternate" hreflang="x-default" href="https://dopabrain.com/dopatools/youtube-comment-analyzer.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="YouTube Comment Analyzer &amp; Intent Extractor — 100% Local">
   <meta property="og:description" content="Turn YouTube comments into structured Viewer Questions, Complaints, and Content Requests with UTF-8 CSV and AI Brief Prompts.">
@@ -70,6 +74,11 @@
         <a class="nav-link" href="ai-chat-to-obsidian.html">AI Exporter</a>
         <a class="nav-link active" href="youtube-comment-analyzer.html">YT Miner</a>
         <a class="nav-link" href="review-painpoint-analyzer.html">Review Miner</a>
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -77,9 +86,9 @@
   <main id="main">
     <div class="breadcrumb"><a href="./">DopaTools</a><span>/</span><span>YouTube Comment Intent Analyzer</span></div>
     <section class="hero">
-      <span class="kicker">FREE LIVE WEB DEMO · COMMENTPULSE ENGINE</span>
-      <h1>YouTube Comment Analyzer &amp; Question Extractor</h1>
-      <p>Paste raw YouTube comments (one per line) to auto-classify <strong>Questions</strong>, <strong>Complaints</strong>, and <strong>Content Requests</strong> (EN/KO/JA), copy a ChatGPT/Claude Audience Brief prompt, or export formula-safe UTF-8 CSV — 100% locally.</p>
+      <span class="kicker" id="t-kicker">FREE LIVE WEB DEMO · COMMENTPULSE ENGINE</span>
+      <h1 id="t-h1">YouTube Comment Analyzer &amp; Question Extractor</h1>
+      <p id="t-sub">Paste raw YouTube comments (one per line) to auto-classify <strong>Questions</strong>, <strong>Complaints</strong>, and <strong>Content Requests</strong> (EN/KO/JA), copy a ChatGPT/Claude Audience Brief prompt, or export formula-safe UTF-8 CSV — 100% locally.</p>
     </section>
 
     <div class="workspace">
@@ -348,6 +357,36 @@
 
       $('rawComments').value = SAMPLE;
       render();
+
+      const I18N = {
+        en: {
+          kicker: 'FREE LIVE WEB DEMO · COMMENTPULSE ENGINE',
+          h1: 'YouTube Comment Analyzer & Question Extractor',
+          sub: 'Paste raw YouTube comments (one per line) to auto-classify Questions, Complaints, and Content Requests (EN/KO/JA), copy a ChatGPT/Claude Audience Brief prompt, or export formula-safe UTF-8 CSV — 100% locally.'
+        },
+        ko: {
+          kicker: '무료 실시간 웹 데모 · COMMENTPULSE 엔진',
+          h1: '유튜브 댓글 질문·불만·기획 요청 자동 분류기 (CSV + AI 프롬프트)',
+          sub: '유튜브 댓글을 줄 단위로 붙여넣으면 시청자 질문·불만·콘텐츠 요청(한/영/일 지원)을 100% 브라우저 로컬로 분류하고 엑셀 호환 UTF-8 CSV와 AI 기획 프롬프트를 즉시 생성합니다.'
+        },
+        ja: {
+          kicker: '無料ライブWebデモ · COMMENTPULSEエンジン',
+          h1: 'YouTubeコメント質問・要望・不満 自動分類ツール（CSV出力対応）',
+          sub: 'YouTubeコメントを貼り付けるだけで、視聴者の質問・不満・企画リクエスト（日/英/韓対応）をブラウザ内で即座に分類し、Excel対応UTF-8 CSVやAI分析プロンプトを出力します。'
+        }
+      };
+      function applyLang(lang) {
+        const c = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang;
+        $('t-kicker').textContent = c.kicker;
+        $('t-h1').textContent = c.h1;
+        $('t-sub').textContent = c.sub;
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      }
+      document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
+      let q = '';
+      try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase().slice(0, 2); } catch {}
+      applyLang(I18N[q] ? q : 'en');
     })();
   </script>
 </body>

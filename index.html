@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>DopaTools — 100% Local Chrome Extensions &amp; Stress Reset Workbook | DopaBrain</title>
+  <meta name="description" content="Privacy-first local Chrome extensions (PromptVault AI Chat Exporter, CommentPulse YouTube Miner, ReviewRadar Amazon & Coupang Pain-Point Miner) and the 30-Day Stress & HSP Reset PDF Workbook. Zero server uploads.">
+  <meta name="theme-color" content="#6242AD">
+  <link rel="canonical" href="https://dopabrain.com/dopatools/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DopaTools — Privacy-First Chrome Extensions &amp; Digital Workbooks">
+  <meta property="og:description" content="Export ChatGPT/Claude/Gemini to Obsidian Markdown, mine YouTube viewer questions, analyze Amazon & Coupang 1–3★ pain points locally, or print the 30-Day Stress & HSP Reset Workbook.">
+  <meta property="og:url" content="https://dopabrain.com/dopatools/">
+  <meta property="og:image" content="https://dopabrain.com/dopatools/img/promptvault.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dopabrain.com/dopatools/img/promptvault.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "DopaTools — Privacy-First Chrome Extensions & Digital Workbooks",
+        "url": "https://dopabrain.com/dopatools/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "DopaBrain",
+          "url": "https://dopabrain.com/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "PromptVault — Local AI Chat Exporter",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "offers": { "@type": "Offer", "price": "19.00", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "CommentPulse — YouTube Comment Miner",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "offers": { "@type": "Offer", "price": "24.00", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ReviewRadar — Amazon & Coupang Pain-Point Miner",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do DopaTools Chrome extensions upload my AI chats, YouTube comments, or reviews to a server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Every extension runs 100% locally inside your active Chrome tab. Zero prompts, comments, or product reviews leave your browser. Only optional Pro license activation sends a license key and product slug to license.dopabrain.com." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are Pro licenses subscriptions or one-time lifetime payments?",
+            "acceptedAnswer": { "@type": "Answer", "text": "All DopaTools Pro licenses ($19–$29) and the 30-Day Stress & HSP Reset PDF Workbook ($4.90) are one-time upfront payments via Lemon Squeezy with zero recurring subscription charges. Each extension license supports up to 3 devices." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the 30-Day Stress & HSP Reset Workbook a clinical or medical guide?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It is an educational self-reflection printable A4 PDF workbook designed for daily stress logging, sensory overload triage, and boundary habits. It does not replace licensed clinical care." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J8GSWM40TV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-J8GSWM40TV');
+  </script>
+
+  <style>
+    :root {
+      --bg: #FBFAF5;
+      --surface: #FFFFFF;
+      --lav: #F5F2FC;
+      --mint: #EEF6F2;
+      --border: #E6E2D8;
+      --border-lav: #DFD6F4;
+      --ink: #242039;
+      --muted: #5C586A;
+      --accent: #6242AD;
+      --accent-dark: #4D328E;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; max-width: 100%; overflow-x: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; min-height: 44px; padding: 10px 16px;
+      background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; z-index: 100;
+    }
+    .skip-link:focus { left: 12px; top: 12px; border-radius: 10px; }
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251, 250, 245, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px; margin: 0 auto; padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      color: var(--ink); font-weight: 800; font-size: 1.08rem; min-height: 44px;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.92rem;
+    }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+      border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 600;
+    }
+    .nav-link:hover { background: var(--lav); color: var(--accent-dark); }
+    .lang-group { display: inline-flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .lang-btn {
+      min-width: 44px; min-height: 38px; border: 0; border-radius: 999px; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+    main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; }
+    .hero {
+      background: linear-gradient(135deg, var(--lav) 0%, var(--mint) 100%);
+      border: 1px solid var(--border-lav); border-radius: 28px; padding: 38px 32px;
+      margin-bottom: 36px;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border-lav); color: var(--accent-dark);
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.18; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+    .hero p { margin: 0; max-width: 720px; font-size: 1.04rem; color: var(--muted); overflow-wrap: anywhere; }
+    :lang(ko) h1, :lang(ko) h2, :lang(ko) p { word-break: keep-all; overflow-wrap: break-word; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border); font-size: 0.85rem; font-weight: 700; color: var(--ink);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 26px 20px; }
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 10px 28px rgba(36, 32, 57, 0.05);
+    }
+    .card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+    .card-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .cat-tag {
+      padding: 4px 11px; border-radius: 999px; background: var(--lav); color: var(--accent-dark);
+      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em;
+    }
+    .price-pill {
+      padding: 5px 12px; border-radius: 999px; background: var(--ink); color: #fff;
+      font-size: 0.84rem; font-weight: 800;
+    }
+    .card h2 { margin: 0; font-size: 1.32rem; line-height: 1.3; overflow-wrap: anywhere; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; overflow-wrap: anywhere; }
+    .feat-list { margin: 4px 0 8px; padding-left: 18px; color: var(--ink); font-size: 0.92rem; }
+    .feat-list li { margin-bottom: 5px; }
+    .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 46px; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; cursor: pointer; border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn:hover:not(.btn-primary) { border-color: var(--accent); background: var(--lav); color: var(--accent-dark); }
+    .section-box {
+      margin-top: 36px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 28px 26px;
+    }
+    .section-box h2 { margin: 0 0 14px; font-size: 1.35rem; }
+    .faq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 820px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1rem; color: var(--ink); }
+    .faq-item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .eco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+    @media (max-width: 720px) { .eco-grid { grid-template-columns: 1fr; } }
+    .eco-card {
+      display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 18px;
+      background: var(--lav); border: 1px solid var(--border-lav); text-decoration: none; color: var(--ink);
+      min-height: 44px;
+    }
+    .eco-card:hover { border-color: var(--accent); }
+    .eco-card strong { color: var(--accent-dark); font-size: 1rem; }
+    .eco-card span { font-size: 0.88rem; color: var(--muted); }
+    footer {
+      max-width: 1120px; margin: 0 auto; padding: 20px 20px 48px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      font-size: 0.88rem; color: var(--muted);
+    }
+    footer a { color: var(--accent-dark); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://dopabrain.com/">
+        <span class="brand-mark" aria-hidden="true">DT</span>
+        <span>DopaTools by DopaBrain</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-link" href="https://dopabrain.com/stress-check/">Stress Check</a>
+        <a class="nav-link" href="https://dopabrain.com/portal/tools/wellness-lab.html">225 Labs</a>
+        <a class="nav-link" href="https://tokenledger-8x7.pages.dev/" target="_blank" rel="noopener">TokenLedger</a>
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <span class="kicker" id="t-kicker">100% LOCAL BROWSER TOOLS · ZERO SUBSCRIPTIONS</span>
+      <h1 id="t-h1">Privacy-First Chrome Extensions &amp; Printable Reset Workbooks</h1>
+      <p id="t-sub">Built by DopaBrain for creators, developers, e-commerce sellers, and overwhelmed minds. Every extension processes data strictly inside your local Chrome tab — zero prompt or review uploads, one-time lifetime licenses, and transparent pricing.</p>
+      <div class="hero-badges">
+        <span class="pill">🔒 100% Local Processing</span>
+        <span class="pill">💳 One-Time Payment (No Monthly Trap)</span>
+        <span class="pill">⚡ License API Live: license.dopabrain.com</span>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="DopaTools Product Suite">
+      <article class="card">
+        <img src="img/promptvault.png" width="1280" height="800" alt="PromptVault Local AI Chat Exporter screenshot">
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">CHROME EXTENSION · AI NOTES</span>
+            <span class="price-pill">Free 5/day · Pro $19</span>
+          </div>
+          <h2 id="t-p1-title">PromptVault — Local AI Chat Exporter</h2>
+          <p id="t-p1-desc">Export ChatGPT, Claude, Gemini, and Perplexity conversations selectively into clean Markdown (.md), Obsidian YAML frontmatter, and distraction-free Print PDF — strictly inside your browser.</p>
+          <ul class="feat-list">
+            <li>Selective turn picker (All turns or AI answers only)</li>
+            <li>One-click Obsidian YAML frontmatter &amp; clean code fences</li>
+            <li>Lifetime Pro key unlocks unlimited exports on up to 3 devices</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" data-checkout="promptvault" href="mailto:woodori1234@gmail.com?subject=PromptVault%20Pro%20Early%20Access">Launching on Lemon Squeezy &amp; CWS →</a>
+            <a class="btn" href="https://tokenledger-8x7.pages.dev/" target="_blank" rel="noopener">Pair with TokenLedger ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="img/commentpulse.png" width="1280" height="800" alt="CommentPulse YouTube Comment Miner screenshot">
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">CHROME EXTENSION · CREATORS</span>
+            <span class="price-pill">Free 150 · Pro $24</span>
+          </div>
+          <h2 id="t-p2-title">CommentPulse — YouTube Comment &amp; Intent Miner</h2>
+          <p id="t-p2-desc">Turn active YouTube comment threads into structured Viewer Questions, Complaints, and Content Requests (English &amp; Korean) with Excel-safe CSV, JSON, and copyable AI Audience Brief prompts.</p>
+          <ul class="feat-list">
+            <li>Auto-classifies Questions, Complaints, and Video Requests (EN + KO)</li>
+            <li>One-click +Load More helper inside the active YouTube tab</li>
+            <li>Formula-safe UTF-8 CSV + ready-to-paste ChatGPT/Claude prompt</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" data-checkout="commentpulse" href="mailto:woodori1234@gmail.com?subject=CommentPulse%20Pro%20Early%20Access">Launching on Lemon Squeezy &amp; CWS →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="img/reviewradar.png" width="1280" height="800" alt="ReviewRadar Amazon and Coupang Pain-Point Miner screenshot">
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">CHROME EXTENSION · E-COMMERCE</span>
+            <span class="price-pill">Free 60 · Pro $29</span>
+          </div>
+          <h2 id="t-p3-title">ReviewRadar — Amazon &amp; Coupang Pain-Point Miner</h2>
+          <p id="t-p3-desc">Analyze 1–3 star reviews on Amazon (US/DE/FR/ES/JP), Coupang, or pasted review batches into 5 actionable buckets: Defect, Sizing, Packaging, Value, and Missing Features.</p>
+          <ul class="feat-list">
+            <li>EN, KO &amp; DE keyword buckets built for FBA/Coupang sellers &amp; PMs</li>
+            <li>Exports clean Markdown Seller Improvement Brief + UTF-8 CSV</li>
+            <li>100% local active-tab inspection — zero background scraping</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" data-checkout="reviewradar" href="mailto:woodori1234@gmail.com?subject=ReviewRadar%20Pro%20Early%20Access">Launching on Lemon Squeezy &amp; CWS →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="img/workbook.png" width="1280" height="720" alt="30-Day Stress and HSP Sensory Reset Workbook cover">
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">PRINTABLE A4 PDF · WELLNESS</span>
+            <span class="price-pill">$4.90 One-Time</span>
+          </div>
+          <h2 id="t-p4-title">30-Day Stress &amp; HSP Sensory Reset Workbook</h2>
+          <p id="t-p4-desc">Clean printable A4 self-reflection workbook built for burnout recovery and Highly Sensitive People — includes a 3-minute overload triage checklist, boundary audit, and 30-day AM/PM tracker.</p>
+          <ul class="feat-list">
+            <li>Rapid 4-Step Sensory Overload Triage Checklist</li>
+            <li>30-Day Morning/Evening Autonomic Load &amp; Relief Log (Days 1–30)</li>
+            <li>Print on A4 paper or import straight into GoodNotes / iPad PDF</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" data-checkout="workbook" href="mailto:woodori1234@gmail.com?subject=30-Day%20Workbook%20Notification">Launching on Lemon Squeezy →</a>
+            <a class="btn" href="https://dopabrain.com/stress-check/">Try Free Stress Check →</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-box">
+      <h2 id="t-eco-title">Explore Our 100% Free Browser-Private Ecosystem</h2>
+      <div class="eco-grid">
+        <a class="eco-card" href="https://dopabrain.com/stress-check/?utm_source=dopatools&amp;utm_medium=showcase&amp;utm_campaign=launch">
+          <strong>Stress &amp; Autonomic Check →</strong>
+          <span>Free 5-domain stress screener + 7-day somatic reset plan across 12 languages.</span>
+        </a>
+        <a class="eco-card" href="https://dopabrain.com/hsp-test/?utm_source=dopatools&amp;utm_medium=showcase&amp;utm_campaign=launch">
+          <strong>HSP Sensory Preferences Check →</strong>
+          <span>DOES sensory profile across 5 channels + instant 5-minute sensory reset card.</span>
+        </a>
+        <a class="eco-card" href="https://tokenledger-8x7.pages.dev/?utm_source=dopatools&amp;utm_medium=showcase&amp;utm_campaign=launch" target="_blank" rel="noopener">
+          <strong>TokenLedger AI FinOps Studio ↗</strong>
+          <span>28 local LLM/GPU cost calculators covering 48 flagship models &amp; B2B sponsorship.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-box" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Do extensions upload my chats or reviews?</h3>
+          <p>No. Every extension runs 100% locally inside your active Chrome tab. Zero prompts, comments, or reviews leave your browser. Only optional Pro license activation verifies keys via <code>license.dopabrain.com</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Subscription or one-time lifetime payment?</h3>
+          <p>One-time upfront payment via Lemon Squeezy with zero recurring subscriptions. Extension Pro keys unlock up to 3 devices.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is the PDF workbook medical advice?</h3>
+          <p>No. It is an educational self-reflection workbook for stress tracking and boundary habits and does not replace licensed clinical care.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 DopaBrain &bull; DopaTools Privacy-First Suite</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="https://dopabrain.com/privacy-policy/">Privacy Policy</a>
+      <a href="https://dopabrain.com/about/">About DopaBrain</a>
+      <a href="https://license.dopabrain.com/health" target="_blank" rel="noopener">License API Status</a>
+      <a href="mailto:woodori1234@gmail.com">Support</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Flip to Live Mode URLs immediately upon Lemon Squeezy store approval
+      var LIVE_CHECKOUT = {
+        promptvault: '',
+        commentpulse: '',
+        reviewradar: '',
+        workbook: ''
+      };
+      var LABELS = {
+        en: {
+          kicker: '100% LOCAL BROWSER TOOLS · ZERO SUBSCRIPTIONS',
+          h1: 'Privacy-First Chrome Extensions & Printable Reset Workbooks',
+          sub: 'Built by DopaBrain for creators, developers, e-commerce sellers, and overwhelmed minds. Every extension processes data strictly inside your local Chrome tab — zero prompt or review uploads, one-time lifetime licenses, and transparent pricing.',
+          p1t: 'PromptVault — Local AI Chat Exporter',
+          p1d: 'Export ChatGPT, Claude, Gemini, and Perplexity conversations selectively into clean Markdown (.md), Obsidian YAML frontmatter, and distraction-free Print PDF — strictly inside your browser.',
+          p2t: 'CommentPulse — YouTube Comment & Intent Miner',
+          p2d: 'Turn active YouTube comment threads into structured Viewer Questions, Complaints, and Content Requests (English & Korean) with Excel-safe CSV, JSON, and copyable AI Audience Brief prompts.',
+          p3t: 'ReviewRadar — Amazon & Coupang Pain-Point Miner',
+          p3d: 'Analyze 1–3 star reviews on Amazon (US/DE/FR/ES/JP), Coupang, or pasted review batches into 5 actionable buckets: Defect, Sizing, Packaging, Value, and Missing Features.',
+          p4t: '30-Day Stress & HSP Sensory Reset Workbook',
+          p4d: 'Clean printable A4 self-reflection workbook built for burnout recovery and Highly Sensitive People — includes a 3-minute overload triage checklist, boundary audit, and 30-day AM/PM tracker.',
+          eco: 'Explore Our 100% Free Browser-Private Ecosystem',
+          buy: 'Buy Instant Access →'
+        },
+        ko: {
+          kicker: '100% 브라우저 로컬 · 구독 없는 평생 라이선스',
+          h1: '개인정보 유출 없는 크롬 확장 3종 & 30일 스트레스 리셋 워크북',
+          sub: '크리에이터·개발자·이커머스 셀러를 위해 DopaBrain이 만든 로컬 퍼스트 도구 모음입니다. 모든 대화·댓글·리뷰 분석은 브라우저 안에서만 처리되며 서버로 단 1바이트도 전송되지 않습니다.',
+          p1t: 'PromptVault — AI 채팅 로컬 마크다운 내보내기',
+          p1d: 'ChatGPT·Claude·Gemini·Perplexity 대화를 원하는 턴만 골라 깔끔한 Markdown(.md), Obsidian YAML, 인쇄용 PDF로 100% 로컬 변환합니다.',
+          p2t: 'CommentPulse — 유튜브 댓글 질문·불만·주제 마이닝',
+          p2d: '유튜브 댓글을 시청자 질문·불만·콘텐츠 요청으로 자동 분류(한/영 지원)하고 엑셀 호환 CSV와 AI 기획 프롬프트로 한 번에 내보냅니다.',
+          p3t: 'ReviewRadar — 아마존·쿠팡 1~3점 리뷰 페인포인트 분석',
+          p3d: '아마존(US/DE/FR/ES/JP)·쿠팡 저평점 리뷰를 불량·사이즈·포장·가성비·누락 기능 5개 카테고리로 정리해 셀러 개선 브리프를 생성합니다.',
+          p4t: '30일 스트레스 & HSP 감각 리셋 워크북 (A4 PDF)',
+          p4d: '과부하 3분 응급 체크리스트, 경계 설정 감사, 30일 아침/저녁 자율신경 회복 트래커가 담긴 인쇄용·아이패드 굿노트 호환 PDF 워크북입니다.',
+          eco: '100% 무료 브라우저 로컬 DopaBrain 생태계',
+          buy: '지금 바로 구매하기 →'
+        },
+        ja: {
+          kicker: '100%ブラウザローカル処理 · 買い切りライセンス',
+          h1: 'プライバシー重視のChrome拡張機能3種 ＆ 30日リセットワークブック',
+          sub: '開発者・クリエイター・ECセラー向けにDopaBrainが設計した完全ローカル動作ツール。チャットやレビュー内容は外部サーバーへ一切送信されず、月額課金なしの買い切りで利用できます。',
+          p1t: 'PromptVault — AIチャット ローカルMarkdown書き出し',
+          p1d: 'ChatGPT・Claude・Gemini・Perplexityの会話を選択して、Obsidian YAML付きMarkdownや印刷用PDFへブラウザ内で安全に書き出します。',
+          p2t: 'CommentPulse — YouTubeコメント質問・要望マイナー',
+          p2d: '視聴者の質問・不満・企画リクエストを自動分類し、Excel対応CSVやAI分析プロンプトをワンクリックで生成します。',
+          p3t: 'ReviewRadar — Amazon・Coupang低評価レビュー分析',
+          p3d: 'Amazon(JP/US/DE/FR/ES)やCoupangの星1〜3レビューを品質・サイズ・梱包・コスパ・機能不足の5軸で構造化し改善ブリーフを作成します。',
+          p4t: '30日ストレス＆HSP感覚リセットワークブック（A4 PDF）',
+          p4d: '3分過負荷リセットチェックリスト、境界線監査、30日間の朝晩トラッカーを収録した印刷・GoodNotes対応の自己理解ワークブックです。',
+          eco: '完全無料・登録不要のDopaBrainエコシステム',
+          buy: '今すぐ購入する →'
+        }
+      };
+
+      function applyLang(lang) {
+        var c = LABELS[lang] || LABELS.en;
+        document.documentElement.lang = lang;
+        document.getElementById('t-kicker').textContent = c.kicker;
+        document.getElementById('t-h1').textContent = c.h1;
+        document.getElementById('t-sub').textContent = c.sub;
+        document.getElementById('t-p1-title').textContent = c.p1t;
+        document.getElementById('t-p1-desc').textContent = c.p1d;
+        document.getElementById('t-p2-title').textContent = c.p2t;
+        document.getElementById('t-p2-desc').textContent = c.p2d;
+        document.getElementById('t-p3-title').textContent = c.p3t;
+        document.getElementById('t-p3-desc').textContent = c.p3d;
+        document.getElementById('t-p4-title').textContent = c.p4t;
+        document.getElementById('t-p4-desc').textContent = c.p4d;
+        document.getElementById('t-eco-title').textContent = c.eco;
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('[data-checkout]').forEach(function (a) {
+          var key = a.getAttribute('data-checkout');
+          if (LIVE_CHECKOUT[key]) {
+            a.href = LIVE_CHECKOUT[key];
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = c.buy;
+          }
+        });
+      }
+
+      var qLang = '';
+      try { qLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase().slice(0, 2); } catch (e) {}
+      applyLang(LABELS[qLang] ? qLang : 'en');
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang')); });
+      });
+    })();
+  </script>
+</body>
+</html>

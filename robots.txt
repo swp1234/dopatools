@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dopabrain.com/dopatools/sitemap.xml

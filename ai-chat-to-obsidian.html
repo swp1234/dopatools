@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Free AI Chat to Obsidian Markdown &amp; YAML Converter (100% Local) | DopaTools</title>
+  <meta name="description" content="Convert ChatGPT, Claude, Gemini, or Perplexity conversations into clean Obsidian Markdown with YAML frontmatter and Print PDF strictly inside your browser. Zero server uploads.">
+  <meta name="theme-color" content="#6242AD">
+  <link rel="canonical" href="https://dopabrain.com/dopatools/ai-chat-to-obsidian.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Chat to Obsidian Markdown &amp; YAML Converter — 100% Local">
+  <meta property="og:description" content="Selectively convert ChatGPT, Claude, Gemini & Perplexity turns to Obsidian YAML Markdown (.md) or clean Print PDF locally.">
+  <meta property="og:url" content="https://dopabrain.com/dopatools/ai-chat-to-obsidian.html">
+  <meta property="og:image" content="https://dopabrain.com/dopatools/img/promptvault.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/tool-base.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AI Chat to Obsidian Markdown & YAML Converter (PromptVault Web Demo)",
+        "url": "https://dopabrain.com/dopatools/ai-chat-to-obsidian.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my pasted ChatGPT or Claude conversations sent to any server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Formatting, YAML generation, Markdown download, and Print PDF all run 100% locally in your browser's JavaScript memory." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I export directly from ChatGPT, Claude, Gemini, or Perplexity without copy-pasting?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use the PromptVault Chrome extension by DopaTools ($19 one-time lifetime license, 5 free exports/day) to auto-detect turns inside your active tab and export in one click." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the exported .md file work directly in Obsidian vaults?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. It generates clean YAML frontmatter with title, source, exported_at, and YAML tag arrays recognized natively by Obsidian Properties." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J8GSWM40TV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-J8GSWM40TV');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DT</span><span>DopaTools by DopaBrain</span></a>
+      <nav class="nav-right" aria-label="DopaTools navigation">
+        <a class="nav-link" href="./">All Products</a>
+        <a class="nav-link active" href="ai-chat-to-obsidian.html">AI Exporter</a>
+        <a class="nav-link" href="youtube-comment-analyzer.html">YT Miner</a>
+        <a class="nav-link" href="review-painpoint-analyzer.html">Review Miner</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="breadcrumb"><a href="./">DopaTools</a><span>/</span><span>AI Chat → Obsidian Markdown</span></div>
+    <section class="hero">
+      <span class="kicker">FREE LIVE WEB DEMO · PROMPTVAULT ENGINE</span>
+      <h1>AI Chat to Obsidian Markdown &amp; YAML Converter</h1>
+      <p>Paste any ChatGPT, Claude, Gemini, or Perplexity conversation to generate clean Obsidian YAML frontmatter, filter AI-only answers, download <code>.md</code>, or print clean PDF — 100% inside your browser.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-label="Input controls">
+        <h2>1. Paste Conversation &amp; Metadata</h2>
+        <div class="field-grid">
+          <label class="field-label">Note Title
+            <input type="text" id="noteTitle" value="System Architecture Tradeoffs">
+          </label>
+          <label class="field-label">Source Platform
+            <select id="platform">
+              <option value="claude.ai">Claude (claude.ai)</option>
+              <option value="chatgpt.com">ChatGPT (chatgpt.com)</option>
+              <option value="gemini.google.com">Gemini (gemini.google.com)</option>
+              <option value="perplexity.ai">Perplexity (perplexity.ai)</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-grid">
+          <label class="field-label">Obsidian Tags (comma separated)
+            <input type="text" id="tagsInput" value="ai-notes, research, architecture">
+          </label>
+          <label class="field-label">Turn Filter
+            <select id="turnFilter">
+              <option value="all">All Turns (User + AI)</option>
+              <option value="assistant">AI Answers Only</option>
+              <option value="user">User Prompts Only</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field-label" style="margin-bottom:8px;">
+          <span>Conversation Transcript (use <code>User:</code> / <code>Assistant:</code> or blank-line turns)</span>
+          <textarea id="rawChat" class="code-input" placeholder="User: How should I structure local-first state?\nAssistant: Start with explicit schema versioning..."></textarea>
+        </label>
+
+        <div class="btn-row">
+          <label style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:0.88rem;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="includeYaml" checked style="width:18px;height:18px;"> Include Obsidian YAML Frontmatter
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnSample">Load Sample Chat</button>
+          <button type="button" class="btn" id="btnClear">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Markdown output">
+        <h2>2. Live Obsidian Markdown Preview</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-num" id="statTurns">0</div><div class="k-lbl">Parsed Turns</div></div>
+          <div class="kpi"><div class="k-num" id="statExported">0</div><div class="k-lbl">Included</div></div>
+          <div class="kpi"><div class="k-num" id="statWords">0</div><div class="k-lbl">Words</div></div>
+          <div class="kpi"><div class="k-num" id="statChars">0</div><div class="k-lbl">Characters</div></div>
+        </div>
+
+        <pre id="mdPreview" class="output-pre"></pre>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnCopyMd">Copy Markdown</button>
+          <button type="button" class="btn" id="btnDownloadMd">Download .md</button>
+          <button type="button" class="btn" id="btnPrintPdf">Clean Print PDF</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="upsell-banner" aria-label="PromptVault Chrome Extension">
+      <div>
+        <h2>Skip Copy-Pasting: Auto-Capture Live AI Tabs in 1 Click</h2>
+        <p><strong>PromptVault Chrome Extension</strong> reads ChatGPT, Claude, Gemini &amp; Perplexity DOMs directly inside Chrome with a selective turn picker, clean code blocks, and zero server uploads. Free 5 exports/day · Pro Lifetime <strong>$19</strong> (3 devices).</p>
+      </div>
+      <a class="btn btn-light" href="./">View PromptVault Pro ($19) →</a>
+    </section>
+
+    <section class="faq-box">
+      <h2>Quick FAQ</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Does my prompt text leave this page?</h3>
+          <p>Never. Parsing, YAML rendering, and <code>.md</code> file creation execute locally inside your browser tab.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What transcript formats work?</h3>
+          <p>Prefixes like <code>User:</code>, <code>You:</code>, <code>Human:</code>, <code>Assistant:</code>, <code>ChatGPT:</code>, <code>Claude:</code>, <code>Gemini:</code>, or alternating paragraphs separated by blank lines.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Ready for Obsidian Properties?</h3>
+          <p>Yes — the YAML header outputs valid <code>title</code>, <code>source</code>, <code>exported_at</code>, and indented <code>tags</code> arrays.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 DopaBrain &bull; DopaTools</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="./">All Products</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Refunds</a>
+      <a href="https://tokenledger-8x7.pages.dev/" target="_blank" rel="noopener">TokenLedger FinOps</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SAMPLE = [
+        'User: Compare SQLite vs IndexedDB for a 100% local-first note app in Chrome.',
+        'Assistant: IndexedDB is built into every browser with zero WASM payload, making it ideal for Chrome extensions and instant-load web apps.\n\n```js\nconst req = indexedDB.open("vault", 1);\n```\n\nChoose SQLite-WASM only if you need complex ad-hoc SQL joins across 50,000+ records.',
+        'User: How should I format exported notes so Obsidian indexes tags cleanly?',
+        'Assistant: Put YAML frontmatter at the very top of each `.md` file:\n- Use ISO dates (`YYYY-MM-DD`)\n- Keep tags as a YAML list (`- ai-notes`)\n- Preserve fenced code blocks with explicit language tags.'
+      ].join('\n\n');
+
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function parseTurns(raw) {
+        const text = String(raw || '').trim();
+        if (!text) return [];
+        const lines = text.split(/\r?\n/);
+        const roleRx = /^(User|You|Human|Me|Prompt|Assistant|ChatGPT|Claude|Gemini|Perplexity|AI)\s*:\s*(.*)$/i;
+        const turns = [];
+        let hasExplicitRoles = false;
+
+        for (const line of lines) {
+          const m = line.match(roleRx);
+          if (m) {
+            hasExplicitRoles = true;
+            const roleKey = /^(user|you|human|me|prompt)$/i.test(m[1]) ? 'user' : 'assistant';
+            turns.push({ role: roleKey, label: m[1], content: m[2] ? m[2] : '' });
+          } else if (turns.length) {
+            turns[turns.length - 1].content += (turns[turns.length - 1].content ? '\n' : '') + line;
+          }
+        }
+
+        if (hasExplicitRoles) {
+          return turns.map((t) => ({ ...t, content: t.content.trim() })).filter((t) => t.content);
+        }
+
+        return text
+          .split(/\n{2,}/)
+          .map((block) => block.trim())
+          .filter(Boolean)
+          .map((block, i) => ({
+            role: i % 2 === 0 ? 'user' : 'assistant',
+            label: i % 2 === 0 ? 'User' : 'Assistant',
+            content: block
+          }));
+      }
+
+      function buildMarkdown() {
+        const title = ($('noteTitle').value || 'AI Conversation Note').trim();
+        const platform = $('platform').value;
+        const tags = $('tagsInput').value.split(',').map((t) => t.trim().replace(/[^a-zA-Z0-9_-]/g, '-')).filter(Boolean);
+        const filter = $('turnFilter').value;
+        const includeYaml = $('includeYaml').checked;
+        const allTurns = parseTurns($('rawChat').value);
+        const filtered = allTurns.filter((t) => filter === 'all' || t.role === filter);
+
+        const today = new Date().toISOString().slice(0, 10);
+        const out = [];
+        if (includeYaml) {
+          out.push('---');
+          out.push(`title: "${title.replace(/"/g, '\\"')}"`);
+          out.push(`source: ${platform}`);
+          out.push(`exported_at: ${today}`);
+          out.push(`turns: ${filtered.length}`);
+          out.push('tags:');
+          (tags.length ? tags : ['ai-notes']).forEach((t) => out.push(`  - ${t}`));
+          out.push('---', '');
+        }
+        out.push(`# ${title}`, '');
+        filtered.forEach((t, idx) => {
+          const heading = t.role === 'user' ? `## Turn ${idx + 1} — Prompt` : `## Turn ${idx + 1} — AI Response`;
+          out.push(heading, '', t.content, '');
+        });
+
+        const md = out.join('\n').trim() + '\n';
+        $('mdPreview').textContent = md;
+        $('statTurns').textContent = String(allTurns.length);
+        $('statExported').textContent = String(filtered.length);
+        $('statWords').textContent = String(md.trim() ? md.trim().split(/\s+/).length : 0);
+        $('statChars').textContent = String(md.length);
+        return { md, title, platform, filtered, today };
+      }
+
+      ['noteTitle', 'platform', 'tagsInput', 'turnFilter', 'rawChat', 'includeYaml'].forEach((id) => {
+        $(id).addEventListener('input', buildMarkdown);
+        $(id).addEventListener('change', buildMarkdown);
+      });
+
+      $('btnSample').addEventListener('click', () => {
+        $('rawChat').value = SAMPLE;
+        buildMarkdown();
+        showToast('Loaded sample conversation');
+      });
+
+      $('btnClear').addEventListener('click', () => {
+        $('rawChat').value = '';
+        buildMarkdown();
+      });
+
+      $('btnCopyMd').addEventListener('click', async () => {
+        const { md } = buildMarkdown();
+        try {
+          await navigator.clipboard.writeText(md);
+          showToast('Copied Obsidian Markdown to clipboard');
+        } catch {
+          showToast('Select preview text to copy');
+        }
+      });
+
+      $('btnDownloadMd').addEventListener('click', () => {
+        const { md, title, today } = buildMarkdown();
+        const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'ai-chat';
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${today}-${slug}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        showToast(`Downloaded ${today}-${slug}.md`);
+      });
+
+      $('btnPrintPdf').addEventListener('click', () => {
+        const { title, platform, filtered, today } = buildMarkdown();
+        const win = window.open('', '_blank', 'width=860,height=740');
+        if (!win) { showToast('Allow popups to open Clean Print PDF'); return; }
+        const body = filtered.map((t, i) =>
+          `<div style="border:1px solid #e5e7eb;border-left:4px solid ${t.role === 'user' ? '#6242AD' : '#147A53'};border-radius:10px;padding:14px 16px;margin-bottom:14px;page-break-inside:avoid;">` +
+          `<div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#5c586a;margin-bottom:6px;">Turn ${i + 1} · ${t.role === 'user' ? 'User' : 'AI Response'}</div>` +
+          `<div style="white-space:pre-wrap;font-size:14px;line-height:1.6;">${escapeHtml(t.content)}</div></div>`
+        ).join('');
+        win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title></head><body style="font-family:-apple-system,Segoe UI,sans-serif;max-width:760px;margin:24px auto;padding:0 20px;color:#111827;"><header style="border-bottom:2px solid #e5e7eb;padding-bottom:12px;margin-bottom:18px;"><h1 style="margin:0 0 4px;font-size:20px;">${escapeHtml(title)}</h1><div style="font-size:12px;color:#6b7280;">Source: ${escapeHtml(platform)} · Exported ${today} · Generated locally by DopaTools PromptVault</div></header>${body}</body></html>`);
+        win.document.close();
+        setTimeout(() => { try { win.print(); } catch {} }, 250);
+      });
+
+      $('rawChat').value = SAMPLE;
+      buildMarkdown();
+    })();
+  </script>
+</body>
+</html>

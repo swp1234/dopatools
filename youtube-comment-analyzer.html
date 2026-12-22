@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Free YouTube Comment Analyzer &amp; Question Extractor (CSV + AI Prompt) | DopaTools</title>
+  <meta name="description" content="Classify YouTube comments into Viewer Questions, Complaints, and Video Requests (EN/KO/JA) locally in your browser. Export Excel-safe UTF-8 CSV, JSON, and ChatGPT/Claude Audience Brief prompts.">
+  <meta name="theme-color" content="#6242AD">
+  <link rel="canonical" href="https://dopabrain.com/dopatools/youtube-comment-analyzer.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouTube Comment Analyzer &amp; Intent Extractor — 100% Local">
+  <meta property="og:description" content="Turn YouTube comments into structured Viewer Questions, Complaints, and Content Requests with UTF-8 CSV and AI Brief Prompts.">
+  <meta property="og:url" content="https://dopabrain.com/dopatools/youtube-comment-analyzer.html">
+  <meta property="og:image" content="https://dopabrain.com/dopatools/img/commentpulse.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/tool-base.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "YouTube Comment Intent & Question Extractor (CommentPulse Web Demo)",
+        "url": "https://dopabrain.com/dopatools/youtube-comment-analyzer.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this YouTube comment analyzer require a YouTube API key or login?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Paste any comments into this browser-local tool for instant intent classification, or install the CommentPulse Chrome extension ($24 one-time) to extract directly from your active YouTube tab." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the CSV export prevent broken Korean or Japanese text in Excel?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Exports include a UTF-8 BOM header and neutralize leading spreadsheet formula characters (=, +, -, @) for safe opening in Microsoft Excel and Google Sheets." }
+          },
+          {
+            "@type": "Question",
+            "name": "What languages are classified automatically?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Built-in rules classify Questions, Complaints, Content Requests, and Praise across English, Korean, and Japanese viewer comments." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J8GSWM40TV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-J8GSWM40TV');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DT</span><span>DopaTools by DopaBrain</span></a>
+      <nav class="nav-right" aria-label="DopaTools navigation">
+        <a class="nav-link" href="./">All Products</a>
+        <a class="nav-link" href="ai-chat-to-obsidian.html">AI Exporter</a>
+        <a class="nav-link active" href="youtube-comment-analyzer.html">YT Miner</a>
+        <a class="nav-link" href="review-painpoint-analyzer.html">Review Miner</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="breadcrumb"><a href="./">DopaTools</a><span>/</span><span>YouTube Comment Intent Analyzer</span></div>
+    <section class="hero">
+      <span class="kicker">FREE LIVE WEB DEMO · COMMENTPULSE ENGINE</span>
+      <h1>YouTube Comment Analyzer &amp; Question Extractor</h1>
+      <p>Paste raw YouTube comments (one per line) to auto-classify <strong>Questions</strong>, <strong>Complaints</strong>, and <strong>Content Requests</strong> (EN/KO/JA), copy a ChatGPT/Claude Audience Brief prompt, or export formula-safe UTF-8 CSV — 100% locally.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-label="Comment input">
+        <h2>1. Paste Comments (One Per Line)</h2>
+        <label class="field-label" style="margin-bottom:10px;">Video Title (for AI Audience Brief)
+          <input type="text" id="videoTitle" value="Local-First Productivity Workflow 2026">
+        </label>
+        <label class="field-label">Raw Comments
+          <textarea id="rawComments" class="code-input" placeholder="Paste one comment per line..."></textarea>
+        </label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnSample">Load Sample Comments (EN + KO)</button>
+          <button type="button" class="btn" id="btnClear">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Classified results">
+        <h2>2. Intent Breakdown &amp; Exports</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-num" id="kTotal">0</div><div class="k-lbl">Total</div></div>
+          <div class="kpi"><div class="k-num" id="kQuestion">0</div><div class="k-lbl">Questions</div></div>
+          <div class="kpi"><div class="k-num" id="kComplaint">0</div><div class="k-lbl">Complaints</div></div>
+          <div class="kpi"><div class="k-num" id="kRequest">0</div><div class="k-lbl">Requests</div></div>
+        </div>
+
+        <div class="tab-row" role="tablist" aria-label="Filter by intent">
+          <button type="button" class="tab-btn active" data-intent="all">All</button>
+          <button type="button" class="tab-btn" data-intent="question">Questions</button>
+          <button type="button" class="tab-btn" data-intent="request">Requests</button>
+          <button type="button" class="tab-btn" data-intent="complaint">Complaints</button>
+          <button type="button" class="tab-btn" data-intent="praise">Praise</button>
+        </div>
+
+        <div id="commentList" class="item-list"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnCopyPrompt">Copy AI Brief Prompt</button>
+          <button type="button" class="btn" id="btnCsv">Export UTF-8 CSV</button>
+          <button type="button" class="btn" id="btnJson">Export JSON</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="upsell-banner" aria-label="CommentPulse Chrome Extension">
+      <div>
+        <h2>Extract 1,000+ Comments Directly Inside Any YouTube Tab</h2>
+        <p><strong>CommentPulse Chrome Extension</strong> adds a 1-click <code>+Load More</code> button and instant intent clustering right on YouTube without copy-pasting or API quotas. Free up to 150 comments · Pro Lifetime <strong>$24</strong> (3 devices).</p>
+      </div>
+      <a class="btn btn-light" href="./">View CommentPulse Pro ($24) →</a>
+    </section>
+
+    <section class="faq-box">
+      <h2>Quick FAQ</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>How are comments classified?</h3>
+          <p>Deterministic client-side regex rules match viewer Requests, Complaints, Questions, and Praise across English, Korean, and Japanese without sending text to external LLMs.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the AI Audience Brief Prompt?</h3>
+          <p>A structured prompt bundling your top viewer requests, questions, and complaints so ChatGPT or Claude generates follow-up video titles and product ideas instantly.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is the CSV Excel-safe?</h3>
+          <p>Yes — UTF-8 BOM prevents garbled Korean/Japanese characters, and formula-injection guards sanitize cells starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 DopaBrain &bull; DopaTools</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="./">All Products</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Refunds</a>
+      <a href="ai-chat-to-obsidian.html">AI Exporter Demo</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SAMPLE = [
+        'How do you set up the local Obsidian workflow without paying $10/mo?',
+        'Please make a Part 2 comparing self-hosted vs API costs!',
+        'Audio dips around 06:40 and the GitHub link in the description is broken.',
+        'What mic are you using in this video?',
+        '다음 영상으로 노션이랑 옵시디언 비교도 다뤄 주세요!',
+        '설명이 너무 빨라서 초보자는 따라가기 좀 아쉽네요.',
+        '이거 무료 버전에서도 CSV 내보내기 어떻게 하나요?',
+        'Thanks so much, this saved me 4 hours of manual tagging!',
+        'Can you do a tutorial on automating weekly content briefs from comments?',
+        '덕분에 정리 시간 확 줄였습니다 최고예요!'
+      ].join('\n');
+
+      const RULES = [
+        {
+          intent: 'request',
+          patterns: [
+            /\b(please\s+make|can\s+you\s+(make|do|cover|review|tutorial)|next\s+video|part\s*2|part\s*two|would\s+love\s+(to\s+see|a\s+video)|feature\s+request)\b/i,
+            /(만들어\s*주세요|다뤄\s*주세요|리뷰해\s*주세요|올려\s*주세요|알려\s*주세요|2편|다음\s*영상|요청|추천해\s*주세요)/,
+            /(作ってほしい|解説して|次回の動画|リクエスト)/
+          ]
+        },
+        {
+          intent: 'complaint',
+          patterns: [
+            /\b(doesn'?t\s+work|broken|scam|clickbait|waste\s+of\s+time|too\s+(fast|slow|loud|quiet)|can'?t\s+hear|disappointed|annoying|misleading|fake|bug|issue|problem|worst|dips)\b/i,
+            /(안\s*돼요|안됨|작동\s*안|실망|낚시|어그로|소리가\s*작|너무\s*빠르|불편|최악|문제|버그|아쉽)/,
+            /(動かない|聞こえない|早すぎ|残念|バグ)/
+          ]
+        },
+        {
+          intent: 'question',
+          patterns: [
+            /\?\s*$/,
+            /\b(how\s+(do|can|to)|what\s+(is|are|app|tool|song|mic|camera)|which\s+one|where\s+(can|do)|why\s+(does|is|did)|anyone\s+know)\b/i,
+            /(어떻게\s*(하나요|해요|쓰나요|구하나요)|뭐\s*인가요|무슨\s*(앱|노래|프로그램|제품)|어디서|왜\s*(이러|안)|알\s*수\s*있을까요|궁금)/,
+            /(どうやって|何を使|どこで|教えて|ですか？)/
+          ]
+        },
+        {
+          intent: 'praise',
+          patterns: [
+            /\b(thank\s+you|thanks|saved\s+my\s+life|saved\s+me|best\s+(video|explanation|tutorial)|so\s+helpful|amazing|awesome|underrated)\b/i,
+            /(감사합니다|덕분에|최고|유익|잘\s*봤습니다|꿀팁|도움이\s*(많이|정말)|레전드)/,
+            /(ありがとう|助かり|最高|わかりやすい)/
+          ]
+        }
+      ];
+
+      let activeIntent = 'all';
+      let currentItems = [];
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function classify(text) {
+        for (const r of RULES) {
+          if (r.patterns.some((rx) => rx.test(text))) return r.intent;
+        }
+        return 'general';
+      }
+
+      function escapeCsvCell(v) {
+        const raw = v === null || v === undefined ? '' : String(v);
+        const safe = /^[=+\-@\t\r]/.test(raw) && !/^-\d+(\.\d+)?$/.test(raw) ? `'${raw}` : raw;
+        return `"${safe.replace(/"/g, '""')}"`;
+      }
+
+      function render() {
+        const lines = $('rawComments').value.split(/\r?\n/).map((s) => s.trim()).filter((s) => s.length >= 2);
+        currentItems = lines.map((text, idx) => ({ index: idx + 1, intent: classify(text), text }));
+
+        const counts = { total: currentItems.length, question: 0, complaint: 0, request: 0, praise: 0, general: 0 };
+        currentItems.forEach((c) => { counts[c.intent] = (counts[c.intent] || 0) + 1; });
+
+        $('kTotal').textContent = String(counts.total);
+        $('kQuestion').textContent = String(counts.question);
+        $('kComplaint').textContent = String(counts.complaint);
+        $('kRequest').textContent = String(counts.request);
+
+        const listEl = $('commentList');
+        listEl.textContent = '';
+        const visible = activeIntent === 'all' ? currentItems : currentItems.filter((c) => c.intent === activeIntent);
+
+        if (!visible.length) {
+          const empty = document.createElement('div');
+          empty.className = 'item-card';
+          empty.textContent = 'No comments in this filter yet. Paste comments or click "Load Sample Comments".';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        visible.forEach((c) => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          const badge = document.createElement('span');
+          badge.className = `badge ${c.intent}`;
+          badge.textContent = c.intent;
+          const span = document.createElement('span');
+          span.textContent = c.text;
+          card.appendChild(badge);
+          card.appendChild(span);
+          listEl.appendChild(card);
+        });
+      }
+
+      function buildAiPrompt() {
+        const title = $('videoTitle').value.trim() || 'YouTube Video';
+        const byIntent = (intent) => currentItems.filter((c) => c.intent === intent).map((c, i) => `${i + 1}. ${c.text}`);
+        return [
+          `Analyze viewer demand from YouTube comments for: "${title}"`,
+          `Sampled comments: ${currentItems.length}`,
+          '',
+          'Please produce:',
+          '1. Top 5 recurring viewer confusion / pain points',
+          '2. Next 5 high-CTR follow-up video titles solving these questions/requests',
+          '3. Product, template, or lead-magnet opportunities implied by the complaints',
+          '',
+          '--- TOP VIEWER REQUESTS ---',
+          byIntent('request').join('\n') || '(none)',
+          '',
+          '--- TOP VIEWER QUESTIONS ---',
+          byIntent('question').join('\n') || '(none)',
+          '',
+          '--- TOP COMPLAINTS / FRICTION ---',
+          byIntent('complaint').join('\n') || '(none)'
+        ].join('\n');
+      }
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeIntent = btn.getAttribute('data-intent');
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          render();
+        });
+      });
+
+      $('rawComments').addEventListener('input', render);
+      $('btnSample').addEventListener('click', () => { $('rawComments').value = SAMPLE; render(); showToast('Loaded 10 sample EN/KO comments'); });
+      $('btnClear').addEventListener('click', () => { $('rawComments').value = ''; render(); });
+
+      $('btnCopyPrompt').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(buildAiPrompt());
+          showToast('Copied AI Audience Brief Prompt');
+        } catch {
+          showToast('Clipboard blocked — try exporting JSON/CSV');
+        }
+      });
+
+      $('btnCsv').addEventListener('click', () => {
+        const headers = ['Index', 'Intent', 'Comment'];
+        const rows = currentItems.map((c) => [c.index, c.intent, c.text]);
+        const csv = '\uFEFF' + [headers.map(escapeCsvCell).join(','), ...rows.map((r) => r.map(escapeCsvCell).join(','))].join('\r\n');
+        downloadFile('commentpulse-classified.csv', csv, 'text/csv;charset=utf-8');
+        showToast('Exported Excel-safe UTF-8 CSV');
+      });
+
+      $('btnJson').addEventListener('click', () => {
+        downloadFile('commentpulse-classified.json', JSON.stringify(currentItems, null, 2), 'application/json;charset=utf-8');
+        showToast('Exported JSON');
+      });
+
+      $('rawComments').value = SAMPLE;
+      render();
+    })();
+  </script>
+</body>
+</html>

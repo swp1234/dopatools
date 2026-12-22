@@ -135,7 +135,7 @@
     .nav-link:hover { background: var(--lav); color: var(--accent-dark); }
     .lang-group { display: inline-flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
     .lang-btn {
-      min-width: 44px; min-height: 38px; border: 0; border-radius: 999px; background: transparent;
+      min-width: 44px; min-height: 44px; border: 0; border-radius: 999px; background: transparent;
       color: var(--muted); font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
     .lang-btn.active { background: var(--accent); color: #fff; }
@@ -273,7 +273,7 @@
           </ul>
           <div class="card-actions">
             <a class="btn btn-primary" data-checkout="promptvault" href="mailto:woodori1234@gmail.com?subject=PromptVault%20Pro%20Early%20Access">Launching on Lemon Squeezy &amp; CWS →</a>
-            <a class="btn" href="https://tokenledger-8x7.pages.dev/" target="_blank" rel="noopener">Pair with TokenLedger ↗</a>
+            <a class="btn" data-demo="1" href="ai-chat-to-obsidian.html">Try Free Web Demo →</a>
           </div>
         </div>
       </article>
@@ -294,6 +294,7 @@
           </ul>
           <div class="card-actions">
             <a class="btn btn-primary" data-checkout="commentpulse" href="mailto:woodori1234@gmail.com?subject=CommentPulse%20Pro%20Early%20Access">Launching on Lemon Squeezy &amp; CWS →</a>
+            <a class="btn" data-demo="2" href="youtube-comment-analyzer.html">Try Free Web Demo →</a>
           </div>
         </div>
       </article>
@@ -314,6 +315,7 @@
           </ul>
           <div class="card-actions">
             <a class="btn btn-primary" data-checkout="reviewradar" href="mailto:woodori1234@gmail.com?subject=ReviewRadar%20Pro%20Early%20Access">Launching on Lemon Squeezy &amp; CWS →</a>
+            <a class="btn" data-demo="3" href="review-painpoint-analyzer.html">Try Free Web Demo →</a>
           </div>
         </div>
       </article>
@@ -380,7 +382,8 @@
   <footer>
     <div>&copy; 2026 DopaBrain &bull; DopaTools Privacy-First Suite</div>
     <div style="display:flex;gap:16px;flex-wrap:wrap">
-      <a href="https://dopabrain.com/privacy-policy/">Privacy Policy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Refunds</a>
       <a href="https://dopabrain.com/about/">About DopaBrain</a>
       <a href="https://license.dopabrain.com/health" target="_blank" rel="noopener">License API Status</a>
       <a href="mailto:woodori1234@gmail.com">Support</a>
@@ -410,7 +413,8 @@
           p4t: '30-Day Stress & HSP Sensory Reset Workbook',
           p4d: 'Clean printable A4 self-reflection workbook built for burnout recovery and Highly Sensitive People — includes a 3-minute overload triage checklist, boundary audit, and 30-day AM/PM tracker.',
           eco: 'Explore Our 100% Free Browser-Private Ecosystem',
-          buy: 'Buy Instant Access →'
+          buy: 'Buy Instant Access →',
+          demo: 'Try Free Web Demo →'
         },
         ko: {
           kicker: '100% 브라우저 로컬 · 구독 없는 평생 라이선스',
@@ -425,7 +429,8 @@
           p4t: '30일 스트레스 & HSP 감각 리셋 워크북 (A4 PDF)',
           p4d: '과부하 3분 응급 체크리스트, 경계 설정 감사, 30일 아침/저녁 자율신경 회복 트래커가 담긴 인쇄용·아이패드 굿노트 호환 PDF 워크북입니다.',
           eco: '100% 무료 브라우저 로컬 DopaBrain 생태계',
-          buy: '지금 바로 구매하기 →'
+          buy: '지금 바로 구매하기 →',
+          demo: '무료 웹 데모 체험 →'
         },
         ja: {
           kicker: '100%ブラウザローカル処理 · 買い切りライセンス',
@@ -440,7 +445,8 @@
           p4t: '30日ストレス＆HSP感覚リセットワークブック（A4 PDF）',
           p4d: '3分過負荷リセットチェックリスト、境界線監査、30日間の朝晩トラッカーを収録した印刷・GoodNotes対応の自己理解ワークブックです。',
           eco: '完全無料・登録不要のDopaBrainエコシステム',
-          buy: '今すぐ購入する →'
+          buy: '今すぐ購入する →',
+          demo: '無料Webデモを試す →'
         }
       };
 
@@ -461,6 +467,9 @@
         document.getElementById('t-eco-title').textContent = c.eco;
         document.querySelectorAll('.lang-btn').forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('[data-demo]').forEach(function (a) {
+          a.textContent = c.demo;
         });
         document.querySelectorAll('[data-checkout]').forEach(function (a) {
           var key = a.getAttribute('data-checkout');

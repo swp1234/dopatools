@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Free Amazon &amp; Coupang Review Pain-Point Analyzer (Seller Brief + CSV) | DopaTools</title>
+  <meta name="description" content="Cluster Amazon and Coupang 1–3 star product reviews into 5 actionable pain-point buckets (Defect, Sizing, Packaging, Value, Missing Features) locally. Export Markdown Seller Brief & UTF-8 CSV.">
+  <meta name="theme-color" content="#6242AD">
+  <link rel="canonical" href="https://dopabrain.com/dopatools/review-painpoint-analyzer.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amazon &amp; Coupang Review Pain-Point Analyzer — 100% Local">
+  <meta property="og:description" content="Turn 1–3 star customer complaints into a structured Seller Improvement Brief and Excel-safe CSV strictly inside your browser.">
+  <meta property="og:url" content="https://dopabrain.com/dopatools/review-painpoint-analyzer.html">
+  <meta property="og:image" content="https://dopabrain.com/dopatools/img/reviewradar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/tool-base.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Amazon & Coupang Review Pain-Point Analyzer (ReviewRadar Web Demo)",
+        "url": "https://dopabrain.com/dopatools/review-painpoint-analyzer.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which e-commerce review languages are supported?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ReviewRadar automatically clusters Defect/Quality, Sizing/Fit, Shipping/Packaging, Price/Value, and Missing Feature complaints across English, Korean, German, French, and Japanese reviews." }
+          },
+          {
+            "@type": "Question",
+            "name": "How can Amazon FBA and Coupang sellers scan live product pages without copy-pasting?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use the ReviewRadar Chrome extension ($29 one-time lifetime license, 60 free reviews/session) to scan active Amazon (US/DE/FR/ES/JP) and Coupang review tabs locally." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are pasted competitor reviews uploaded to DopaBrain servers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. All review parsing, pain-point clustering, Markdown Seller Brief generation, and CSV exports run 100% client-side in your browser." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J8GSWM40TV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-J8GSWM40TV');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DT</span><span>DopaTools by DopaBrain</span></a>
+      <nav class="nav-right" aria-label="DopaTools navigation">
+        <a class="nav-link" href="./">All Products</a>
+        <a class="nav-link" href="ai-chat-to-obsidian.html">AI Exporter</a>
+        <a class="nav-link" href="youtube-comment-analyzer.html">YT Miner</a>
+        <a class="nav-link active" href="review-painpoint-analyzer.html">Review Miner</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="breadcrumb"><a href="./">DopaTools</a><span>/</span><span>Review Pain-Point Analyzer</span></div>
+    <section class="hero">
+      <span class="kicker">FREE LIVE WEB DEMO · REVIEWRADAR ENGINE</span>
+      <h1>Amazon &amp; Coupang Review Pain-Point Analyzer</h1>
+      <p>Paste 1–3 star customer reviews (separated by blank lines or star prefixes like <code>1 star</code> / <code>2점</code>) to quantify Defect, Sizing, Packaging, Value, and UX complaints — and export a ready-to-share Markdown Seller Brief.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-label="Review input">
+        <h2>1. Paste Product Reviews</h2>
+        <div class="field-grid">
+          <label class="field-label">Product Name
+            <input type="text" id="productName" value="Insulated 32oz Stainless Travel Tumbler">
+          </label>
+          <label class="field-label">Max Star Threshold
+            <select id="maxStars">
+              <option value="3">Critical Only (&le; 3 stars)</option>
+              <option value="2">Severe Only (&le; 2 stars)</option>
+              <option value="5">All Reviews (1–5 stars)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field-label">Raw Reviews (EN / KO / DE / JA supported)
+          <textarea id="rawReviews" class="code-input" placeholder="1 star - Lid started leaking after 4 days..."></textarea>
+        </label>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnSample">Load Sample Reviews (EN + KO)</button>
+          <button type="button" class="btn" id="btnClear">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Pain-point output">
+        <h2>2. Pain-Point Cluster Breakdown</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-num" id="kScanned">0</div><div class="k-lbl">Scanned</div></div>
+          <div class="kpi"><div class="k-num" id="kCritical">0</div><div class="k-lbl">Matched</div></div>
+          <div class="kpi"><div class="k-num" id="kTopBucket">—</div><div class="k-lbl">Top Issue %</div></div>
+          <div class="kpi"><div class="k-num" id="kClusters">0</div><div class="k-lbl">Active Buckets</div></div>
+        </div>
+
+        <div id="barsBox" style="margin-bottom:14px;"></div>
+
+        <pre id="briefPreview" class="output-pre"></pre>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnCopyBrief">Copy Markdown Brief</button>
+          <button type="button" class="btn" id="btnDownloadBrief">Download .md Brief</button>
+          <button type="button" class="btn" id="btnDownloadCsv">Export UTF-8 CSV</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="upsell-banner" aria-label="ReviewRadar Chrome Extension">
+      <div>
+        <h2>Mine Competitor 1–3★ Listings Directly on Amazon &amp; Coupang</h2>
+        <p><strong>ReviewRadar Chrome Extension</strong> scans visible reviews on Amazon (US/DE/FR/ES/JP) and Coupang inside your active Chrome tab — zero background scraping, instant differentiation checklist. Free 60 reviews · Pro Lifetime <strong>$29</strong> (3 devices).</p>
+      </div>
+      <a class="btn btn-light" href="./">View ReviewRadar Pro ($29) →</a>
+    </section>
+
+    <section class="faq-box">
+      <h2>Quick FAQ</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>How do sellers use the Markdown Brief?</h3>
+          <p>Share the top defect and packaging failure percentages directly with your OEM/ODM factory or use the Sizing/UX clusters to upgrade your listing A+ graphics.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I paste mixed English and Korean reviews?</h3>
+          <p>Yes — the deterministic analyzer matches English, Korean, German, French, and Japanese complaint terms simultaneously.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does it work for Coupang, Shopee, or Shopify CSVs?</h3>
+          <p>Yes — paste reviews from any store separated by blank lines or star ratings and export a clean UTF-8 CSV immediately.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 DopaBrain &bull; DopaTools</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="./">All Products</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Refunds</a>
+      <a href="youtube-comment-analyzer.html">YT Miner Demo</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SAMPLE = [
+        '1 star - Lid gasket started leaking inside my backpack after 5 days. Cheaply made latch broke quickly.',
+        '2 stars - Too big for a standard car cup holder! Sizing is off compared to listing photos.',
+        '1 star - Arrived in a crushed damaged box with a missing straw brush. Poor packaging.',
+        '2점 - 일주일 만에 뚜껑 고무패킹에서 누수 발생하고 마감이 엉망이에요. 불량인 듯합니다.',
+        '2점 - 설명서가 없어서 세척 분해가 너무 불편해요. 가격 대비 가성비 별로입니다.',
+        '3 stars - Keeps ice cold, but overpriced for thin paint and hard to clean lid grooves.',
+        '5 stars - Love the matte lavender color, arrived fast!'
+      ].join('\n\n');
+
+      const BUCKETS = [
+        {
+          id: 'defect_quality',
+          label: 'Defect & Durability',
+          patterns: [
+            /\b(broke|broken|stopped\s+working|defect|defective|leak|leaking|cracked|cheaply\s+made|flimsy|fell\s+apart|malfunction|dead\s+on\s+arrival)\b/i,
+            /(고장|불량|작동\s*안|깨짐|새요|누수|내구성|마감\s*엉망|부서짐|찢어)/,
+            /(kaputt|defekt|zerbrochen|cassé|défectueux|壊れ|不良)/i
+          ]
+        },
+        {
+          id: 'sizing_fit',
+          label: 'Sizing & Fit Mismatch',
+          patterns: [
+            /\b(too\s+(small|big|large|tight|loose|short|long)|doesn'?t\s+fit|won'?t\s+fit|wrong\s+size|sizing\s+is\s+off|shrunk)\b/i,
+            /(사이즈|작아요|작음|커요|큼|안\s*맞|끼임|헐거|짧아|길어|호환\s*안)/,
+            /(zu\s+(klein|groß)|trop\s+(petit|grand)|サイズ|小さ|大き)/i
+          ]
+        },
+        {
+          id: 'shipping_packaging',
+          label: 'Shipping & Packaging',
+          patterns: [
+            /\b(damaged\s+box|crushed|missing\s+(part|piece|screw|cable|straw)|arrived\s+late|never\s+arrived|opened\s+package|poor\s+packaging)\b/i,
+            /(배송|포장|박스\s*찌그러|파손\s*배송|누락|구성품\s*없|오배송|늦게\s*옴)/,
+            /(verpackung|beschädigt|colis\s+abîmé|梱包|配送|欠品)/i
+          ]
+        },
+        {
+          id: 'price_value',
+          label: 'Price & Value Gap',
+          patterns: [
+            /\b(overpriced|not\s+worth|waste\s+of\s+money|ripoff|cheap\s+plastic|expected\s+better\s+for\s+the\s+price)\b/i,
+            /(비싸|가격\s*대비|가성비\s*별로|돈\s*아까|실망|싼티)/,
+            /(überteuert|geldverschwendung|trop\s+cher|高い|コスパ)/i
+          ]
+        },
+        {
+          id: 'missing_feature',
+          label: 'Missing Feature / UX Clarity',
+          patterns: [
+            /\b(wish\s+it\s+had|no\s+instructions|manual\s+is\s+(unclear|missing)|hard\s+to\s+(use|assemble|clean)|confusing)\b/i,
+            /(설명서|조립\s*어려|세척\s*(불편|분해)|기능이\s*없|아쉬운|불편해|사용법)/,
+            /(anleitung|mode\s+d'emploi|説明書|使いにくい)/i
+          ]
+        }
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      let latest = null;
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function escapeCsvCell(v) {
+        const raw = v === null || v === undefined ? '' : String(v);
+        const safe = /^[=+\-@\t\r]/.test(raw) && !/^-\d+(\.\d+)?$/.test(raw) ? `'${raw}` : raw;
+        return `"${safe.replace(/"/g, '""')}"`;
+      }
+
+      function parseReviews(raw) {
+        const blocks = String(raw || '').split(/\n{2,}|(?=^\s*[1-5]\s*(?:star|stars|점|★))/im).map((s) => s.trim()).filter((s) => s.length >= 6);
+        return blocks.map((block, idx) => {
+          const m = block.match(/([1-5](?:\.\d)?)\s*(?:out\s+of\s+5|star|stars|점|★)/i);
+          return { index: idx + 1, stars: m ? Math.round(parseFloat(m[1])) : 2, text: block };
+        });
+      }
+
+      function analyze() {
+        const productTitle = ($('productName').value || 'Product').trim();
+        const maxStars = parseInt($('maxStars').value, 10) || 3;
+        const parsed = parseReviews($('rawReviews').value);
+        const matched = parsed.filter((r) => r.stars <= maxStars);
+
+        const counts = {};
+        BUCKETS.forEach((b) => { counts[b.id] = 0; });
+
+        const enriched = matched.map((r) => {
+          const hit = BUCKETS.filter((b) => b.patterns.some((rx) => rx.test(r.text))).map((b) => b.id);
+          const buckets = hit.length ? hit : ['other'];
+          buckets.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
+          return { ...r, buckets };
+        });
+
+        const breakdown = BUCKETS.map((b) => ({
+          id: b.id,
+          label: b.label,
+          count: counts[b.id] || 0,
+          sharePct: enriched.length ? Math.round(((counts[b.id] || 0) / enriched.length) * 100) : 0
+        })).sort((a, b) => b.count - a.count);
+
+        $('kScanned').textContent = String(parsed.length);
+        $('kCritical').textContent = String(enriched.length);
+        $('kTopBucket').textContent = breakdown[0] && breakdown[0].count ? `${breakdown[0].sharePct}%` : '0%';
+        $('kClusters').textContent = String(breakdown.filter((b) => b.count > 0).length);
+
+        const barsBox = $('barsBox');
+        barsBox.textContent = '';
+        breakdown.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'bar-row';
+          const head = document.createElement('div');
+          head.className = 'bar-head';
+          const l = document.createElement('span');
+          l.textContent = item.label;
+          const r = document.createElement('span');
+          r.textContent = `${item.count} mentions (${item.sharePct}%)`;
+          head.appendChild(l);
+          head.appendChild(r);
+          const track = document.createElement('div');
+          track.className = 'bar-track';
+          const fill = document.createElement('div');
+          fill.className = 'bar-fill';
+          fill.style.width = `${Math.max(item.sharePct, item.count ? 6 : 0)}%`;
+          track.appendChild(fill);
+          row.appendChild(head);
+          row.appendChild(track);
+          barsBox.appendChild(row);
+        });
+
+        const lines = [
+          `# Product Pain-Point Brief: ${productTitle}`,
+          '',
+          `- Critical Reviews Analyzed (<=${maxStars} stars): ${enriched.length} / ${parsed.length} scanned`,
+          '',
+          '## Pain-Point Distribution',
+          ''
+        ];
+        breakdown.forEach((b) => lines.push(`- **${b.label}**: ${b.count} mentions (${b.sharePct}%)`));
+        lines.push('', '## Top Actionable Customer Complaints', '');
+        breakdown.filter((b) => b.count > 0).slice(0, 3).forEach((b) => {
+          lines.push(`### ${b.label}`);
+          enriched.filter((r) => r.buckets.includes(b.id)).slice(0, 4).forEach((s) => {
+            lines.push(`- [${s.stars}★] "${s.text.replace(/\s+/g, ' ').slice(0, 220)}"`);
+          });
+          lines.push('');
+        });
+        lines.push(
+          '## Suggested Differentiation Checklist',
+          '',
+          '- Fix top mechanical/material failure before sourcing next factory batch.',
+          '- Add visual sizing & compatibility callouts to main listing images.',
+          '- Include printed quick-start card & protective insert to cut return rates.'
+        );
+
+        const md = lines.join('\n').trim() + '\n';
+        $('briefPreview').textContent = md;
+        latest = { md, productTitle, enriched };
+      }
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+      }
+
+      ['productName', 'maxStars', 'rawReviews'].forEach((id) => {
+        $(id).addEventListener('input', analyze);
+        $(id).addEventListener('change', analyze);
+      });
+
+      $('btnSample').addEventListener('click', () => { $('rawReviews').value = SAMPLE; analyze(); showToast('Loaded sample EN/KO product reviews'); });
+      $('btnClear').addEventListener('click', () => { $('rawReviews').value = ''; analyze(); });
+
+      $('btnCopyBrief').addEventListener('click', async () => {
+        if (!latest) return;
+        try {
+          await navigator.clipboard.writeText(latest.md);
+          showToast('Copied Markdown Seller Brief');
+        } catch {
+          showToast('Select preview text to copy');
+        }
+      });
+
+      $('btnDownloadBrief').addEventListener('click', () => {
+        if (!latest) return;
+        const slug = latest.productTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'product';
+        downloadFile(`reviewradar-${slug}-brief.md`, latest.md, 'text/markdown;charset=utf-8');
+        showToast('Downloaded Seller Brief .md');
+      });
+
+      $('btnDownloadCsv').addEventListener('click', () => {
+        if (!latest) return;
+        const headers = ['Index', 'Stars', 'PainPoints', 'Review'];
+        const rows = latest.enriched.map((r) => [r.index, r.stars, r.buckets.join('; '), r.text]);
+        const csv = '\uFEFF' + [headers.map(escapeCsvCell).join(','), ...rows.map((r) => r.map(escapeCsvCell).join(','))].join('\r\n');
+        downloadFile('reviewradar-painpoints.csv', csv, 'text/csv;charset=utf-8');
+        showToast('Exported Excel-safe UTF-8 CSV');
+      });
+
+      $('rawReviews').value = SAMPLE;
+      analyze();
+    })();
+  </script>
+</body>
+</html>

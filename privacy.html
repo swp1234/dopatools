@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Privacy Policy — DopaTools Chrome Extensions &amp; Web Demos | DopaBrain</title>
+  <meta name="description" content="Official privacy policy for DopaTools Chrome extensions (PromptVault, CommentPulse, ReviewRadar) and web demos: 100% local in-browser processing with zero prompt, comment, or review uploads.">
+  <meta name="theme-color" content="#6242AD">
+  <link rel="canonical" href="https://dopabrain.com/dopatools/privacy.html">
+  <link rel="stylesheet" href="assets/tool-base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DT</span><span>DopaTools by DopaBrain</span></a>
+      <nav class="nav-right" aria-label="DopaTools navigation">
+        <a class="nav-link" href="./">All Products</a>
+        <a class="nav-link" href="ai-chat-to-obsidian.html">AI Exporter</a>
+        <a class="nav-link" href="youtube-comment-analyzer.html">YT Miner</a>
+        <a class="nav-link" href="review-painpoint-analyzer.html">Review Miner</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="breadcrumb"><a href="./">DopaTools</a><span>/</span><span>Privacy Policy</span></div>
+    <section class="hero">
+      <span class="kicker">CHROME WEB STORE &amp; LOCAL-FIRST DISCLOSURE</span>
+      <h1>DopaTools Privacy Policy</h1>
+      <p>Effective Date: December 22, 2026 &bull; Applies to PromptVault, CommentPulse, ReviewRadar Chrome Extensions, DopaTools Web Demos, and Printable Workbooks.</p>
+    </section>
+
+    <article class="prose-box">
+      <h2>1. Zero Content Collection (100% Local Processing)</h2>
+      <p>All DopaTools Chrome extensions (<strong>PromptVault</strong>, <strong>CommentPulse</strong>, and <strong>ReviewRadar</strong>) and our interactive web tools process DOM content, AI chat transcripts, YouTube comments, and product reviews <strong>strictly inside your local browser memory</strong>.</p>
+      <ul>
+        <li>We <strong>never</strong> upload, log, store, sell, or share your prompts, conversations, comments, reviews, or exported files to any remote server.</li>
+        <li>We do <strong>not</strong> run background scraping, remote code execution, or third-party ad trackers inside any Chrome extension popup or content script.</li>
+      </ul>
+
+      <h2>2. Chrome Permissions &amp; Single-Purpose Justification</h2>
+      <ul>
+        <li><code>activeTab</code> &amp; <code>scripting</code>: Used solely when you click the extension icon to read the currently visible conversation, YouTube comments, or product reviews you explicitly choose to export.</li>
+        <li><code>storage</code>: Stores your local preferences (e.g., Obsidian YAML toggle), local daily free-tier export counter, and cached Pro license verification state strictly inside Chrome local storage.</li>
+      </ul>
+
+      <h2>3. Optional Pro License Verification</h2>
+      <p>Free-tier usage requires zero network requests. Only if you manually enter a Pro license key purchased through Lemon Squeezy does the extension send a minimal verification payload (<code>{ licenseKey, productSlug, instanceName }</code>) over HTTPS to our Cloudflare Worker (<code>https://license.dopabrain.com/verify</code>), which validates the key against Lemon Squeezy's official License API. No page content or browsing history is ever included.</p>
+
+      <h2>4. Payments &amp; Merchant of Record</h2>
+      <p>Checkout, tax handling, and payment processing are securely managed by <strong>Lemon Squeezy</strong> as Merchant of Record. DopaBrain never receives or stores your credit card number or banking credentials.</p>
+
+      <h2>5. Contact &amp; Data Requests</h2>
+      <p>Questions about privacy or Chrome Web Store permissions? Email us anytime at <a href="mailto:woodori1234@gmail.com">woodori1234@gmail.com</a>. See also the sitewide <a href="https://dopabrain.com/privacy-policy/">DopaBrain Privacy Policy</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 DopaBrain &bull; DopaTools</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="./">Home</a>
+      <a href="terms.html">Terms &amp; Refunds</a>
+      <a href="https://license.dopabrain.com/health" target="_blank" rel="noopener">License API</a>
+      <a href="mailto:woodori1234@gmail.com">Support</a>
+    </div>
+  </footer>
+</body>
+</html>

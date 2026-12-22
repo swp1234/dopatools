@@ -216,7 +216,11 @@
           after: 'Load After 3-Min Downshift',
           note: "Today's 1 Protective Boundary",
           upH: 'Unlock All 30 Days + Weekly Boundary Audit (A4 PDF · $4.90)',
-          upP: 'Print on A4 paper or import directly into GoodNotes / Notability. Includes 4-Step Triage, Weekly Sensory Drain Audit, Days 1–30 AM/PM Tracker, and Month-End Baseline Review.'
+          upP: 'Print on A4 paper or import directly into GoodNotes / Notability. Includes 4-Step Triage, Weekly Sensory Drain Audit, Days 1–30 AM/PM Tracker, and Month-End Baseline Review.',
+          c1: 'Cut 1 Sensory Input (30s): Lower screen brightness, put on noise-canceling headphones, or step into a quiet room.',
+          c2: '3 Physiological Sighs (45s): Double inhale through the nose, long slow exhale through the mouth to drop heart rate.',
+          c3: 'Unclench Jaw & Drop Shoulders (30s): Exhale while letting tongue drop from roof of mouth and hands open flat.',
+          c4: 'Name 1 Non-Negotiable Boundary (45s): Defer one non-urgent reply or notification for the next 60 minutes.'
         },
         ko: {
           crumb: '30일 스트레스 & HSP 워크북 미리보기',
@@ -229,7 +233,11 @@
           after: '3분 진정 후 체감 점수',
           note: '오늘 지킬 보호 경계선 1가지',
           upH: '30일 전체 트래커 + 주간 경계선 감사 풀버전 (A4 PDF · $4.90)',
-          upP: 'A4 인쇄는 물론 아이패드 굿노트·노타빌리티에서 바로 필기할 수 있습니다. 4단계 응급 카드, 주간 감각 소모 감사, 30일 아침/저녁 회복 트래커가 모두 포함됩니다.'
+          upP: 'A4 인쇄는 물론 아이패드 굿노트·노타빌리티에서 바로 필기할 수 있습니다. 4단계 응급 카드, 주간 감각 소모 감사, 30일 아침/저녁 회복 트래커가 모두 포함됩니다.',
+          c1: '감각 자극 1개 차단 (30초): 화면 밝기를 낮추거나 노이즈 캔슬링·조용한 공간으로 이동하세요.',
+          c2: '생리적 한숨 3회 (45초): 코로 두 번 짧게 들이마시고 입으로 길게 내쉬어 심박을 낮춥니다.',
+          c3: '턱 힘 풀고 어깨 내리기 (30초): 날숨과 함께 혀를 입천장에서 떼고 손바닥을 편히 펼칩니다.',
+          c4: '오늘의 경계선 1가지 정하기 (45초): 급하지 않은 답장·알림 1건을 60분 뒤로 미룹니다.'
         },
         ja: {
           crumb: '30日ストレス＆HSPワークブック体験',
@@ -242,7 +250,11 @@
           after: '3分リセット後のレベル',
           note: '今日守るバウンダリー（境界線）1つ',
           upH: '30日分フル収録＋週間境界線監査（A4 PDF · $4.90）',
-          upP: 'A4印刷およびiPad GoodNotes・Notability対応。4ステップ緊急カード、週間感覚消耗チェック、30日間の朝晩トラッカー、月末レビューを収録した買い切りPDFです。'
+          upP: 'A4印刷およびiPad GoodNotes・Notability対応。4ステップ緊急カード、週間感覚消耗チェック、30日間の朝晩トラッカー、月末レビューを収録した買い切りPDFです。',
+          c1: '感覚刺激を1つ減らす（30秒）：画面の明るさを下げる、耳栓・ノイキャンを着ける、静かな場所へ移動します。',
+          c2: '生理学的ため息を3回（45秒）：鼻から2回吸って、口から長く吐き出し心拍を落ち着かせます。',
+          c3: '顎と肩の力を抜く（30秒）：吐く息に合わせて舌を上顎から離し、手のひらをふわっと開きます。',
+          c4: '守る境界線を1つ決める（45秒）：急ぎでない返信や通知を1つだけ60分間あと回しにします。'
         }
       };
 
@@ -260,6 +272,10 @@
         $('t-note-lbl').textContent = c.note;
         $('t-up-h').textContent = c.upH;
         $('t-up-p').textContent = c.upP;
+        $('t-c1').textContent = c.c1;
+        $('t-c2').textContent = c.c2;
+        $('t-c3').textContent = c.c3;
+        $('t-c4').textContent = c.c4;
         document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
       }
 
